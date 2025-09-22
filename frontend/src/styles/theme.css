@@ -1,0 +1,404 @@
+/* theme.css — unified theme for auth, reels, and partner profile
+   - full-bleed reels (no app padding)
+   - polished auth card styles (login/register)
+   - responsive partner profile grid (2 columns -> 1 on tiny screens)
+*/
+
+/* ---------- Variables ---------- */
+:root{
+  --bg: 255,255,255;
+  --bg-2: 245,247,250;
+  --card-bg: 255,255,255;
+  --fg: 17,17,17;
+  --muted: 120,120,120;
+  --accent: 99,102,241;
+  --accent-600: 41,111,232;
+  --white-raw: 255,255,255;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --card-width: 520px;
+  --gap: 12px;
+  --shadow-strong: 0 20px 60px rgba(0,0,0,0.35);
+}
+
+/* dark theme overrides */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: 10,14,18;
+    --bg-2: 20,28,36;
+    --card-bg: 28,36,46;
+    --fg: 240,240,246;
+    --muted: 150,160,175;
+    --accent: 63,138,255;
+    --accent-600: 41,111,232;
+    --white-raw: 255,255,255;
+    --shadow-strong: 0 24px 68px rgba(1,6,12,0.7);
+  }
+}
+
+/* ---------- Reset & base ---------- */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; width: 100%; margin: 0; padding: 0; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background:
+    radial-gradient(900px 500px at 10% 15%, rgba(var(--bg-2),0.20), transparent 20%),
+    radial-gradient(700px 400px at 90% 85%, rgba(var(--accent),0.03), transparent 20%),
+    rgb(var(--bg));
+  color: rgb(var(--fg));
+  min-height: 100vh;
+
+  /* IMPORTANT: remove app-level horizontal padding so full-bleed reels truly fill viewport */
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+/* utility center */
+.app-center { align-items: center !important; justify-content: center !important; }
+
+/* ---------- Polished Auth (login/register) ---------- */
+/* wrapper for auth pages (use around the card) */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: transparent; /* page bg already set on body */
+}
+
+/* card layout (auth + forms) */
+.card-wrap { width: 100%; max-width: var(--card-width); margin: 0 auto; }
+.card {
+  background: linear-gradient(180deg, rgba(var(--card-bg),0.96), rgba(var(--card-bg),0.92));
+  color: rgb(var(--fg));
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow-strong);
+  border: 1px solid rgba(255,255,255,0.04);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* heading + subheading within auth card */
+.h-title { font-size: 1.25rem; font-weight: 700; margin: 0 0 6px; text-align: center; color: rgba(var(--white-raw), 0.95); }
+.h-sub { font-size: 0.9rem; margin: 0 0 18px; text-align: center; color: rgba(var(--muted),0.85); }
+
+/* form */
+.form { display:flex; flex-direction:column; gap:var(--gap); }
+.field { margin-bottom: 0.9rem; }
+.label { display:block; font-size: 0.75rem; margin-bottom: 6px; font-weight:700; color: rgba(var(--muted),0.9); }
+
+/* inputs */
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: transparent; /* ✅ transparent */
+  color: rgba(var(--white-raw), 0.96);
+  outline: none;
+  transition: box-shadow .12s, border-color .12s, transform .06s;
+  font-size: 14px;
+}
+
+.input::placeholder {
+  color: rgba(var(--muted), 0.55);
+}
+
+/* focus style with glow */
+.input:focus {
+  border-color: rgba(var(--accent), 0.95);
+  box-shadow: 0 0 0 3px rgba(var(--accent), 0.25);
+  transform: translateY(-1px);
+}
+
+/* actions row */
+.actions { display:flex; align-items:center; gap:12px; margin-top:12px; }
+.btn {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform .12s, opacity .12s;
+}
+.btn-primary {
+  background: linear-gradient(180deg, rgb(var(--accent)), rgb(var(--accent-600)));
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+}
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost {
+  background: transparent;
+  color: rgba(var(--white-raw), 0.95);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 10px 12px;
+  width: 120px;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.03); }
+
+/* links */
+.link { color: rgb(var(--accent)); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+.link:hover { text-decoration: underline; }
+
+/* small form foot */
+.card-foot { margin-top: 12px; font-size: 0.85rem; color: rgba(var(--muted),0.85); }
+
+/* disabled states */
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
+
+/* small screen auth tweaks */
+@media (max-width: 420px) {
+  .card { padding: 18px; border-radius: 12px; }
+  .btn-ghost { width: 110px; }
+}
+
+/* ---------- Reels (vertical full-screen) ---------- */
+/* Full-bleed wrapper - use in Home.jsx: <div class="reels-page"> */
+.reels-page { height: 100vh; width: 100%; margin: 0; padding: 0; background: #000; display: flex; flex-direction: column; }
+
+/* container covers entire viewport; no horizontal overflow */
+.reels-container {
+  flex: 1;
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  background: transparent;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+}
+
+/* each reel is full viewport tall */
+.reel {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  scroll-snap-align: start;
+  overflow: hidden;
+  background: #000;
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+.reel * { max-width: 100%; }
+
+/* video covers viewport fully */
+.reel-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #000;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* overlay bottom text + CTA (safe-area aware) */
+.reel-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 20px calc(env(safe-area-inset-bottom, 12px) + 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 20;
+  pointer-events: none;
+}
+.reel-overlay::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 140px;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.75) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+.reel-description {
+  pointer-events: auto;
+  color: rgba(255,255,255,0.95);
+  font-size: 15px;
+  line-height: 1.25;
+  margin: 0 0 10px;
+  max-width: 92%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+  text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  z-index: 22;
+}
+.visit-btn {
+  pointer-events: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: linear-gradient(180deg, rgb(99,102,241), rgb(79,82,221));
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 28px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(2,8,23,0.45);
+  transition: transform .12s ease, opacity .12s ease, box-shadow .12s ease;
+  z-index: 24;
+}
+.visit-btn:hover { transform: translateY(-3px); }
+
+/* optional small index indicator */
+.reels-indicator {
+  position: absolute;
+  right: 14px;
+  bottom: calc(env(safe-area-inset-bottom, 12px) + 8px);
+  z-index: 22;
+  background: rgba(0,0,0,0.35);
+  color: rgba(255,255,255,0.95);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  backdrop-filter: blur(6px);
+}
+
+/* grid layout option for reels container (use data-layout="grid") */
+.reels-container[data-layout="grid"] {
+  height: auto;
+  overflow: visible;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 20px 0;
+  scroll-snap-type: none;
+}
+
+/* ---------- Partner profile ---------- */
+.partner-page { min-height: 100vh; padding: 18px 12px; display:flex; flex-direction:column; align-items:center; }
+.partner-card { width:100%; max-width:920px; background: rgba(var(--bg),0.98); border-radius:12px; padding:16px; box-shadow:0 12px 40px rgba(0,0,0,0.45); margin-bottom:18px; }
+.partner-top { display:flex; gap:18px; align-items:center; }
+.partner-avatar { width:72px; height:72px; border-radius:999px; overflow:hidden; flex:0 0 72px; }
+.partner-avatar img { width:100%; height:100%; object-fit:cover; }
+.partner-meta { flex:1; }
+.partner-name { font-weight:800; font-size:1.15rem; margin-bottom:6px; }
+.partner-address { font-size:0.95rem; color: rgba(var(--muted),0.95); }
+.partner-stats { display:flex; gap:12px; margin-top:16px; }
+.stat { flex:1; text-align:center; background: rgba(255,255,255,0.02); border-radius:8px; padding:10px; }
+.stat-label { font-size:0.8rem; color: rgba(var(--muted),0.95); margin-bottom:6px; font-weight:700; }
+.stat-value { font-size:1.15rem; font-weight:800; }
+
+/* profile grid: two per row by default */
+.profile-grid {
+  width: 100%;
+  max-width: 920px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+.profile-grid-item {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111;
+  aspect-ratio: 9/16;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  transition: transform 160ms ease;
+}
+.profile-grid-item:hover { transform: translateY(-4px); }
+.profile-grid-video img, .profile-grid-video video { width:100%; height:100%; object-fit:cover; display:block; }
+.media-title {
+  position: absolute; left:8px; right:8px; bottom:8px;
+  font-size: .85rem; color: white;
+  background: rgba(0,0,0,0.28);
+  padding: 6px 10px; border-radius: 6px;
+  text-overflow: ellipsis; white-space: nowrap; overflow: hidden; z-index: 10;
+}
+
+/* ---------- CreateFood preview ---------- */
+.preview-box { border-radius:12px; overflow:hidden; background:#000; border:1px solid rgba(255,255,255,0.03); box-shadow:0 12px 36px rgba(0,0,0,0.45); height:320px; display:flex; align-items:center; justify-content:center; }
+.preview-video { width:100%; height:100%; object-fit:cover; }
+
+/* ---------- Errors ---------- */
+.field-error { margin-top:6px; color:#ff8a8a; font-size:13px; font-weight:700; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 920px) {
+  .profile-grid { grid-template-columns: repeat(2, 1fr); }
+  .partner-card { padding: 16px; }
+  .partner-avatar { width: 64px; height: 64px; flex: 0 0 64px; }
+}
+@media (max-width: 420px) {
+  .profile-grid { grid-template-columns: repeat(1, 1fr); padding: 0 12px; }
+  .partner-top { gap: 12px; align-items: center; }
+  .partner-avatar { width: 64px; height: 64px; flex: 0 0 64px; }
+}
+
+/* dev helper */
+/* .debug-outline * { outline: 1px solid rgba(255,0,0,0.06); } */
+
+
+
+/* auth polish — add to theme.css */
+
+.auth-page {
+  background: transparent;
+}
+
+/* center the auth card vertically and horizontally on small/mobile view */
+.card-wrap.app-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px; /* keeps top spacing like your screenshot */
+}
+
+/* slightly tighter card to match screenshot */
+.card {
+  max-width: 420px;
+  border-radius: 14px;
+  padding: 26px;
+  box-shadow: 0 22px 60px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* link layout alignment (left/right) */
+.form .row-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* small responsive adjustments */
+@media (max-width: 420px) {
+  .card { padding: 18px; border-radius: 12px; }
+  .btn { min-height: 44px; }
+}
