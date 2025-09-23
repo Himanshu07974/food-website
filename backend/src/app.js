@@ -45,9 +45,6 @@ const corsOptions = {
 // apply CORS middleware early (before routes)
 app.use(cors(corsOptions));
 
-// make sure preflight (OPTIONS) for ANY route is handled
-app.options("*", cors(corsOptions));
-
 // parse JSON bodies and cookies
 app.use(express.json());
 app.use(cookieParser());
