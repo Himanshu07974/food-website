@@ -12,7 +12,8 @@ const app = express();
 
 const allowedOrigins = [
   "http://localhost:5173",   // local frontend
-  "https://food-website-1-0bdx.onrender.com" // deployed frontend
+  "https://food-website-1-7oqw.onrender.com", // deployed frontend
+   process.env.FRONTEND_ORIGIN,
 ];
 
 // CORS middleware
