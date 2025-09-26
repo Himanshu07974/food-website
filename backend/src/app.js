@@ -44,7 +44,6 @@ const corsOptions = {
 
 // apply CORS middleware early (before routes)
 app.use(cors(corsOptions));
-
 // parse JSON bodies and cookies
 app.use(express.json());
 app.use(cookieParser());
